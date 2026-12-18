@@ -37,7 +37,7 @@ jobs:
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: APK derle
-        run: run: gradle --no-daemon assembleDebug --stacktrace
+        run: gradle --no-daemon assembleDebug --stacktrace
 
       - name: APK dosyasını yükle
         uses: actions/upload-artifact@v4
