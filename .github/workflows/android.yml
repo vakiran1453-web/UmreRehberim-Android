@@ -31,7 +31,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Android SDK kur
-        uses: android-actions/setup-android@v3
+        uses: uses: android-actions/setup-android@v4
 
       - name: Android SDK bileşenlerini yükle
         run: |
