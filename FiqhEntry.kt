@@ -122,3 +122,52 @@ object FiqhSearch {
             .trim()
     }
 }
+
+object FiqhSearch {
+
+    fun search(query: String): List<FiqhEntry> {
+        val result = mutableListOf<FiqhEntry>()
+        val normalizedQuery = normalize(query)
+
+        if (normalizedQuery.isBlank()) return result
+
+        for (entry: FiqhEntry in FiqhDatabase.entries) {
+            val searchableText = normalize(
+                entry.question + " " +
+                entry.category + " " +
+                entry.keywords.joinToString(" ")
+            )
+
+            if (searchableText.contains(normalizedQuery)) {
+                result.add(entry)
+            } else {
+                val queryWords: List<String> = normalizedQuery.split(" ")
+                var matched = false
+
+                for (word: String in queryWords) {
+                    if (word.length > 1 && searchableText.contains(word)) {
+                        matched = true
+                        break
+                    }
+                }
+
+                if (matched) result.add(entry)
+            }
+        }
+
+        return result
+    }
+
+    private fun normalize(text: String): String {
+        return text.lowercase()
+            .replace('ı', 'i')
+            .replace('ş', 's')
+            .replace('ğ', 'g')
+            .replace('ü', 'u')
+            .replace('ö', 'o')
+            .replace('ç', 'c')
+            .replace(Regex("[^a-z0-9 ]"), " ")
+            .replace(Regex("\\s+"), " ")
+            .trim()
+    }
+}
