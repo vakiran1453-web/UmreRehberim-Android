@@ -12,106 +12,62 @@ data class FiqhEntry(
 
 object FiqhDatabase {
 
-    val entries = listOf(
-
+    val entries: List<FiqhEntry> = listOf(
         FiqhEntry(
-            id = 1,
-            category = "Abdest",
-            question = "Abdestin farzları nelerdir?",
-            answer = "Hanefî mezhebine göre abdestin dört farzı vardır: Yüzü yıkamak, kolları dirseklerle beraber yıkamak, başın dörtte birini mesh etmek ve ayakları topuklarla beraber yıkamak.",
-            keywords = listOf(
-                "abdest", "farz", "abdestin farzları",
-                "kaç farz", "yüz", "kol", "mesh", "ayak"
-            ),
-            source = "Mezhebin temel abdest hükümleri. Kesin eser ve sayfa doğrulaması bekleniyor."
+            1, "Abdest",
+            "Abdestin farzları nelerdir?",
+            "Hanefî mezhebine göre abdestin dört farzı vardır: Yüzü yıkamak, kolları dirseklerle beraber yıkamak, başın dörtte birini mesh etmek ve ayakları topuklarla beraber yıkamak.",
+            listOf("abdest", "farz", "abdestin farzları", "kaç farz", "yüz", "kol", "mesh", "ayak"),
+            "Hanefî abdest hükümleri. Eser ve sayfa doğrulaması gereklidir."
         ),
-
         FiqhEntry(
-            id = 2,
-            category = "Abdest",
-            question = "Uyumak abdesti bozar mı?",
-            answer = "Hanefî mezhebinde her uyku abdesti bozmaz. Kişinin oturuş şekli ve bedeninin durumuna göre hüküm değişebilir. Özellikle oturduğu yerde sağlam şekilde otururken uyumak ile uzanarak uyumak aynı hükümde değildir.",
-            keywords = listOf(
-                "uyku", "uyumak", "abdest bozulur mu",
-                "uyuyunca", "uyuklamak"
-            ),
-            source = "Hanefî fıkhındaki uyku ve abdest hükümleri. Ayrıntılı kaynak doğrulaması bekleniyor."
+            2, "Abdest",
+            "Uyumak abdesti bozar mı?",
+            "Hanefî mezhebinde her uyku abdesti bozmaz. Kişinin oturuş şekline ve bedeninin durumuna göre hüküm değişebilir.",
+            listOf("uyku", "uyumak", "abdest bozulur mu", "uyuyunca", "uyuklamak"),
+            "Hanefî uyku ve abdest hükümleri. Kaynak doğrulaması gereklidir."
         ),
-
         FiqhEntry(
-            id = 3,
-            category = "Namaz",
-            question = "Seferî kişi namazlarını nasıl kılar?",
-            answer = "Hanefî mezhebine göre seferî olan kişi dört rekâtlı farz namazları iki rekât olarak kılar. Sabah namazının iki rekât farzı ve akşam namazının üç rekât farzı kısaltılmaz.",
-            keywords = listOf(
-                "seferi", "yolcu", "yolculuk",
-                "namaz", "kasr", "iki rekat",
-                "dört rekat", "umre yolculuğu"
-            ),
-            source = "Hanefî seferîlik hükümleri. Seferîliğin şartları ayrıca değerlendirilmelidir."
+            3, "Namaz",
+            "Seferî kişi namazlarını nasıl kılar?",
+            "Hanefî mezhebine göre seferî kişi dört rekâtlı farz namazları iki rekât olarak kılar. Sabah ve akşam namazları kısaltılmaz.",
+            listOf("seferi", "yolcu", "yolculuk", "namaz", "kasr", "iki rekat", "umre"),
+            "Hanefî seferîlik hükümleri. Şartlar ayrıca değerlendirilmelidir."
         ),
-
         FiqhEntry(
-            id = 4,
-            category = "Oruç",
-            question = "Yolculukta oruç tutulabilir mi?",
-            answer = "Yolculuk hâlinde oruç tutmak geçerlidir. Hanefî mezhebine göre yolcu, kendisine tanınan ruhsattan yararlanıp orucunu daha sonra kaza edebilir. Oruç tutmanın zorluk ve zarar durumuna göre değerlendirme değişebilir.",
-            keywords = listOf(
-                "oruç", "yolculuk", "seferi",
-                "oruç tutulur mu", "kaza",
-                "ramazan", "yolcu"
-            ),
-            source = "Hanefî oruç ve seferîlik hükümleri. Somut durum ayrıca değerlendirilmelidir."
+            4, "Oruç",
+            "Yolculukta oruç tutulabilir mi?",
+            "Yolculuk hâlinde oruç tutmak geçerlidir. Yolcu, ruhsattan yararlanıp orucunu daha sonra kaza edebilir.",
+            listOf("oruç", "yolculuk", "seferi", "oruç tutulur mu", "kaza", "ramazan"),
+            "Hanefî oruç ve seferîlik hükümleri. Kaynak doğrulaması gereklidir."
         ),
-
         FiqhEntry(
-            id = 5,
-            category = "Gusül",
-            question = "Guslün farzları nelerdir?",
-            answer = "Hanefî mezhebine göre guslün üç farzı vardır: Ağzı yıkamak, burna su vermek ve bütün bedeni kuru yer kalmayacak şekilde yıkamak.",
-            keywords = listOf(
-                "gusül", "boy abdesti", "guslün farzları",
-                "ağız", "burun", "bütün beden"
-            ),
-            source = "Hanefî gusül hükümleri. Kesin eser ve sayfa doğrulaması bekleniyor."
+            5, "Gusül",
+            "Guslün farzları nelerdir?",
+            "Hanefî mezhebine göre guslün üç farzı vardır: Ağzı yıkamak, burna su vermek ve bütün bedeni yıkamak.",
+            listOf("gusül", "boy abdesti", "guslün farzları", "ağız", "burun"),
+            "Hanefî gusül hükümleri. Eser ve sayfa doğrulaması gereklidir."
         ),
-
         FiqhEntry(
-            id = 6,
-            category = "Umre",
-            question = "Umrede tavaf kaç şavttır?",
-            answer = "Umre tavafı Kâbe'nin etrafında yedi şavttan oluşur. Her bir şavt, Hacerülesved hizasından başlayıp tekrar aynı hizaya ulaşılmasıyla tamamlanır.",
-            keywords = listOf(
-                "umre", "tavaf", "şavt",
-                "kaç tur", "yedi tur", "kabe",
-                "hacerülesved"
-            ),
-            source = "Umre tavafının temel uygulaması. Ayrıntılı fıkhî kaynak doğrulaması bekleniyor."
+            6, "Umre",
+            "Umrede tavaf kaç şavttır?",
+            "Umre tavafı Kâbe'nin etrafında yedi şavttan oluşur.",
+            listOf("umre", "tavaf", "şavt", "kaç tur", "yedi tur", "kabe"),
+            "Umre tavafı. Ayrıntılı kaynak doğrulaması gereklidir."
         ),
-
         FiqhEntry(
-            id = 7,
-            category = "Umre",
-            question = "Umrede sa'y kaç defa yapılır?",
-            answer = "Umre sa'yi Safa ile Merve arasında toplam yedi şavttır. Safa'dan Merve'ye gidiş bir, Merve'den Safa'ya dönüş bir şavt sayılır.",
-            keywords = listOf(
-                "sa'y", "say", "safa", "merve",
-                "kaç defa", "yedi şavt", "umre"
-            ),
-            source = "Sa'y uygulamasının temel tarifi. Ayrıntılı fıkhî kaynak doğrulaması bekleniyor."
+            7, "Umre",
+            "Umrede sa'y kaç defa yapılır?",
+            "Umre sa'yi Safa ile Merve arasında toplam yedi şavttır.",
+            listOf("sa'y", "say", "safa", "merve", "kaç defa", "umre"),
+            "Sa'y uygulaması. Ayrıntılı kaynak doğrulaması gereklidir."
         ),
-
         FiqhEntry(
-            id = 8,
-            category = "Umre",
-            question = "Umrede ihramdan nasıl çıkılır?",
-            answer = "Umre menâsikinin tamamlanmasından sonra erkekler saçlarını tıraş eder veya kısaltır; kadınlar saçlarının ucundan bir miktar keser. Tıraş veya kısaltmanın miktarı ve şartları Hanefî hükümlerine göre ayrıca değerlendirilmelidir.",
-            keywords = listOf(
-                "ihramdan çıkmak", "tahallül",
-                "saç kesmek", "tıraş", "umre",
-                "kadın", "erkek"
-            ),
-            source = "Hanefî umre ve ihramdan çıkış hükümleri. Ayrıntılı kaynak doğrulaması bekleniyor."
+            8, "Umre",
+            "Umrede ihramdan nasıl çıkılır?",
+            "Umre menâsikinin tamamlanmasından sonra erkekler saçlarını tıraş eder veya kısaltır; kadınlar saçlarının ucundan bir miktar keser.",
+            listOf("ihramdan çıkmak", "tahallül", "saç kesmek", "tıraş", "umre", "kadın", "erkek"),
+            "Hanefî ihram hükümleri. Ayrıntılı kaynak doğrulaması gereklidir."
         )
     )
 }
@@ -119,16 +75,15 @@ object FiqhDatabase {
 object FiqhSearch {
 
     fun search(query: String): List<FiqhEntry> {
-
-        val words = normalize(query)
+        val words: List<String> = normalize(query)
             .split(" ")
-            .filter { it.length > 1 }
+            .filter { word -> word.length > 1 }
             .distinct()
 
         if (words.isEmpty()) return emptyList()
 
-        return FiqhDatabase.entries
-            .map { entry ->
+        val scoredEntries: List<Pair<FiqhEntry, Int>> =
+            FiqhDatabase.entries.map { entry: FiqhEntry ->
 
                 val searchableText = normalize(
                     entry.question + " " +
@@ -136,7 +91,7 @@ object FiqhSearch {
                     entry.keywords.joinToString(" ")
                 )
 
-                val score = words.sumOf { word ->
+                val score: Int = words.sumOf { word: String ->
                     when {
                         normalize(entry.question).contains(word) -> 5
                         normalize(entry.category).contains(word) -> 3
@@ -145,17 +100,18 @@ object FiqhSearch {
                     }
                 }
 
-                entry to score
+                Pair(entry, score)
             }
-            .filter { it.second > 0 }
-            .sortedByDescending { it.second }
-            .map { it.first }
+
+        return scoredEntries
+            .filter { pair -> pair.second > 0 }
+            .sortedByDescending { pair -> pair.second }
+            .map { pair -> pair.first }
     }
 
     private fun normalize(text: String): String {
         return text.lowercase()
             .replace('ı', 'i')
-            .replace('İ', 'i')
             .replace('ş', 's')
             .replace('ğ', 'g')
             .replace('ü', 'u')
