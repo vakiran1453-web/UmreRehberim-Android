@@ -72,41 +72,39 @@ object FiqhDatabase {
     )
 }
 
-object FiqhSearch {
+ {
 
     fun search(query: String): List<FiqhEntry> {
-        val words: List<String> = normalize(query)
-            .split(" ")
-            .filter { word -> word.length > 1 }
-            .distinct()
+        val result = mutableListOf<FiqhEntry>()
+        val normalizedQuery = normalize(query)
 
-        if (words.isEmpty()) return emptyList()
+        if (normalizedQuery.isBlank()) return result
 
-        val scoredEntries: List<Pair<FiqhEntry, Int>> =
-            FiqhDatabase.entries.map { entry: FiqhEntry ->
+        for (entry: FiqhEntry in FiqhDatabase.entries) {
+            val searchableText = normalize(
+                entry.question + " " +
+                entry.category + " " +
+                entry.keywords.joinToString(" ")
+            )
 
-                val searchableText = normalize(
-                    entry.question + " " +
-                    entry.category + " " +
-                    entry.keywords.joinToString(" ")
-                )
+            if (searchableText.contains(normalizedQuery)) {
+                result.add(entry)
+            } else {
+                val queryWords: List<String> = normalizedQuery.split(" ")
+                var matched = false
 
-                val score: Int = words.sumOf { word: String ->
-                    when {
-                        normalize(entry.question).contains(word) -> 5
-                        normalize(entry.category).contains(word) -> 3
-                        searchableText.contains(word) -> 2
-                        else -> 0
+                for (word: String in queryWords) {
+                    if (word.length > 1 && searchableText.contains(word)) {
+                        matched = true
+                        break
                     }
                 }
 
-                Pair(entry, score)
+                if (matched) result.add(entry)
             }
+        }
 
-        return scoredEntries
-            .filter { pair -> pair.second > 0 }
-            .sortedByDescending { pair -> pair.second }
-            .map { pair -> pair.first }
+        return result
     }
 
     private fun normalize(text: String): String {
