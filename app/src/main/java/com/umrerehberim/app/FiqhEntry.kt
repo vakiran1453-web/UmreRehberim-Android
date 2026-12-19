@@ -119,36 +119,77 @@ object FiqhDatabase {
 object FiqhSearch {
 
     fun search(query: String): List<FiqhEntry> {
-        val result = mutableListOf<FiqhEntry>()
         val normalizedQuery = normalize(query)
 
-        if (normalizedQuery.isBlank()) return result
+        if (normalizedQuery.isBlank()) return emptyList()
 
-        for (entry: FiqhEntry in FiqhDatabase.entries) {
-            val searchableText = normalize(
+        val queryWords = normalizedQuery
+            .split(" ")
+            .filter { it.length > 1 }
+            .map { stem(it) }
+            .distinct()
+
+        return FiqhDatabase.entries.mapNotNull { entry ->
+
+            val question = normalize(entry.question)
+            val category = normalize(entry.category)
+            val keywords = normalize(entry.keywords.joinToString(" "))
+            val searchable = normalize(
                 entry.question + " " +
                 entry.category + " " +
-                entry.keywords.joinToString(" ")
+                entry.keywords.joinToString(" ") + " " +
+                entry.answer
             )
 
-            if (searchableText.contains(normalizedQuery)) {
-                result.add(entry)
-            } else {
-                val queryWords: List<String> = normalizedQuery.split(" ")
-                var matched = false
+            var score = 0
 
-                for (word: String in queryWords) {
-                    if (word.length > 1 && searchableText.contains(word)) {
-                        matched = true
-                        break
-                    }
+            for (word in queryWords) {
+                val matched = searchable.split(" ")
+                    .any { it == word || it.startsWith(word) || word.startsWith(it) && it.length >= 4 }
+
+                if (matched) {
+                    score += 2
                 }
+            }
 
-                if (matched) result.add(entry)
+            if (question.contains(normalizedQuery)) score += 5
+            if (keywords.contains(normalizedQuery)) score += 5
+            if (category.contains(normalizedQuery)) score += 3
+
+            if (score >= 2) {
+                Pair(entry, score)
+            } else {
+                null
+            }
+
+        }.sortedByDescending { it.second }
+            .map { it.first }
+    }
+
+    private fun stem(word: String): String {
+        val suffixes = listOf(
+            "larından", "lerinden",
+            "larının", "lerinin",
+            "ları", "leri",
+            "lardan", "lerden",
+            "lar", "ler",
+            "dan", "den", "tan", "ten",
+            "nin", "nın", "nun", "nün",
+            "dır", "dir", "dur", "dür",
+            "tır", "tir", "tur", "tür",
+            "ın", "in", "un", "ün",
+            "ı", "i", "u", "ü"
+        )
+
+        for (suffix in suffixes) {
+            if (word.endsWith(suffix) &&
+                word.length - suffix.length >= 3
+            ) {
+                return word.removeSuffix(suffix)
             }
         }
 
-        return result
+        return word
     }
 
     private fun normalize(text: String): String {
