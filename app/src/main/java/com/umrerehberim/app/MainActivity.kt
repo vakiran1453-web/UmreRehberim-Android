@@ -20,7 +20,6 @@ data class Guide(
     val category: String,
     val description: String
 )
-
 val guideList = listOf(
     Guide("İhram Nedir?", "İhramın Esasları",
         "İhram, hac veya umre niyetiyle bazı helal davranışların belirli süreyle terk edilmesidir."),
