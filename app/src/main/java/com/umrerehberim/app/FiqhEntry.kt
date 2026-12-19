@@ -119,43 +119,41 @@ object FiqhDatabase {
 object FiqhSearch {
 
     fun search(query: String): List<FiqhEntry> {
+        val result = mutableListOf<FiqhEntry>()
+        val normalizedQuery = normalize(query)
 
-        val words = normalize(query)
-            .split(" ")
-            .filter { it.length > 1 }
-            .distinct()
+        if (normalizedQuery.isBlank()) return result
 
-        if (words.isEmpty()) return emptyList()
+        for (entry: FiqhEntry in FiqhDatabase.entries) {
+            val searchableText = normalize(
+                entry.question + " " +
+                entry.category + " " +
+                entry.keywords.joinToString(" ")
+            )
 
-        return FiqhDatabase.entries
-            .map { entry ->
+            if (searchableText.contains(normalizedQuery)) {
+                result.add(entry)
+            } else {
+                val queryWords: List<String> = normalizedQuery.split(" ")
+                var matched = false
 
-                val searchableText = normalize(
-                    entry.question + " " +
-                    entry.category + " " +
-                    entry.keywords.joinToString(" ")
-                )
-
-                val score = words.sumOf { word ->
-                    when {
-                        normalize(entry.question).contains(word) -> 5
-                        normalize(entry.category).contains(word) -> 3
-                        searchableText.contains(word) -> 2
-                        else -> 0
+                for (word: String in queryWords) {
+                    if (word.length > 1 && searchableText.contains(word)) {
+                        matched = true
+                        break
                     }
                 }
 
-                entry to score
+                if (matched) result.add(entry)
             }
-            .filter { it.second > 0 }
-            .sortedByDescending { it.second }
-            .map { it.first }
+        }
+
+        return result
     }
 
     private fun normalize(text: String): String {
         return text.lowercase()
             .replace('ı', 'i')
-            .replace('İ', 'i')
             .replace('ş', 's')
             .replace('ğ', 'g')
             .replace('ü', 'u')
